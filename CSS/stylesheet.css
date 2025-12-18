@@ -1,0 +1,987 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+ul{
+    list-style: none;
+}
+
+input[type='checkbox']{
+    display: none;
+}
+
+:root {
+    --headingfont: "Amatic SC", sans-serif;
+    --mainbackground1: #eeeeee;
+
+    --mainbackground2: #ffffff;
+    --head1color: #37373f;
+
+    --textcolor: #7f7f90;
+
+    --selectioncolor: #d85454;
+    --selectionfont:aliceblue;
+
+    --stylecolor: #ce1212;
+
+    --hovercolor: hsl(0, 84%, calc(44% + 5%));
+
+    --navlinks: #7f7f90;
+
+    --secpadding: 90px 0px;
+
+    --colorlight: hsl(0, 0%, 100%);
+
+    --card-color:var(--mainbackground1);
+
+    --shadow:gray;
+
+}
+
+:root :has(#check:checked)  {
+    --stylecolor:#c17e1f;
+    --mainbackground1: #252525;
+    --mainbackground2: #202020;
+    --head1color: #ffffff;
+    --selectioncolor: #926321;
+    --selectionfont:#252018;
+    --colorlight:hsl( 0, 0%, 9% );
+    --navlinks: #9f9f9f;
+    --card-color:hsl( 0, 0%, 9% );
+    --shadow:transparent;
+    --hovercolor: #E68E14;
+
+}
+:root :has(#check:checked) .chefs .chefs-container .chef .shape2{
+    display: block;
+}
+
+:root :has(#check:checked) .chefs .chefs-container .chef .shape:not(.shape2) {
+    display: none;
+}
+
+html,
+body {
+    scroll-behavior: smooth;
+    scroll-padding: 90px;
+    font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+}
+
+
+
+.heading{
+    text-align: center;
+    
+    
+}
+.heading h2 {
+    font-family: var(--headingfont);
+    font-size: 50px;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+.heading h2 span {
+    color: var(--stylecolor);
+}
+
+.heading p {
+    color: var(--navlinks);
+    font-size: 15px;
+
+}
+
+#check:checked + label .sun {
+    display: inline;
+}
+
+#check:checked + label .moon {
+    display: none;
+}
+
+
+
+
+body::selection {
+    background-color: var(--selectioncolor);
+    color: var(--selectionfont);
+}
+
+.container {
+    width: 87%;
+    margin: auto;
+}
+
+.container1 {
+    width: 87%;
+    margin: auto;
+}
+
+
+.bar-links{
+    background-color: #ffffff;
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    width: 350px;
+    border-left: 2px solid #eeeeee;
+    transform: translateX(105%);
+    transition: all .5s;
+    
+}
+.bar-links a{
+    color: var(--navlinks) ;
+    font-size: 17px;
+    font-weight: 600;
+    transition: all .25s;
+
+}
+
+#open-bar:checked ~ .bar-links{
+    transform: translateX(0);
+}
+
+
+
+.bar-links a:hover,
+.bar-links a:hover a[href='#Home'] i{
+    color: #37373f;
+}
+
+.bar-links > a[href='#Home'] i{
+    padding: 10px;
+    display: flex;
+    justify-content: flex-end;
+    color: var(--navlinks) ;
+}
+
+.bar-links li{
+    list-style: none;
+    margin: 25px 10px;
+}
+
+
+.navbar {
+    
+    background-color: var(--colorlight);
+    padding: 25px 0px;
+    filter: drop-shadow(1px .5px 5px var(--shadow));
+    position: fixed;
+    width: 100%;
+    z-index: 99999999;
+}
+
+.navbar .container1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .logo a {
+    color: var(--head1color);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.navbar .logo a span {
+    color: var(--stylecolor);
+}
+
+.navbar .links a {
+    color: var(--navlinks);
+    font-size: 17px;
+    font-weight: 600;
+    transition: all .25s;
+
+}
+
+.navbar .links ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar .links ul li {
+    margin: 0px 15px;
+    position: relative;
+    padding-bottom: 10px;
+    overflow: hidden;
+}
+
+
+.navbar .links ul li a:hover
+{
+    color: var(--head1color);
+}
+
+
+
+.navbar .links ul li a::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--stylecolor);
+    bottom: 0px;
+    transform: translate(-101%);
+    transition: all .25S;
+}
+
+.navbar .links ul a:hover::before {
+    transform: translateX(0%);
+}
+
+label{
+    cursor: pointer;
+}
+
+
+
+
+
+.navbar .mode i {
+    font-size: 25px;
+    color: var(--head1color);
+}
+
+
+
+.navbar .mode .sun {
+    display: none;
+    color: #ffffff;
+}
+
+.navbar .mode .bar {
+    display: none;
+    margin-left: 15px;
+}
+
+
+body:not(:has(:target)) .navbar .links a[href="#Home"],
+body:has(#Home:target) .navbar .links a[href="#Home"],
+body:has(#Chefs:target) .navbar .links a[href="#Chefs"],
+body:has(#Gallery:target) .navbar .links a[href="#Gallery"],
+body:has(#Contact:target) .navbar .links a[href="#Contact"],
+body:not(:has(:target)) .navbar .links a[href="#Home"]::before,
+body:has(#Home:target) .navbar .links a[href="#Home"]::before,
+body:has(#Chefs:target) .navbar .links a[href="#Chefs"]::before,
+body:has(#Gallery:target) .navbar .links a[href="#Gallery"]::before,
+body:has(#Contact:target) .navbar .links a[href="#Contact"]::before {
+    
+    color: var(--head1color);
+
+    transform: translateX(0%);
+
+}
+
+
+
+
+.home-section {
+
+    background-color: var(--mainbackground1);
+    height: 100vh;
+    overflow: auto;
+}
+
+.home-section .container {
+    display: flex;
+    padding-top: 90px;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap-reverse;
+}
+
+
+.home-section .container .left-part,
+.right-part {
+    width: 40%;
+}
+
+.home-section img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    filter: drop-shadow(5px 5px 10px var(--shadow));
+    transition: transform 0.2s ease;
+}
+
+@keyframes shakeAnimation {
+    0% {
+        transform: translate(0);
+    }
+
+    25% {
+        transform: translate(-1px , -1px);
+    }
+
+    50% {
+        transform: translate(1px , 1px);
+    }
+
+    75% {
+        transform: translate(-1px , -1px);
+    }
+
+    100% {
+        transform: translate(1px , 1px);
+    }
+}
+
+.home-section img:hover {
+    animation: shakeAnimation .25s infinite;
+}
+
+
+h1 {
+    font-size: 65px;
+    color: var(--head1color);
+    font-family: var(--headingfont);
+    margin-bottom: 30px;
+}
+
+.home-section p {
+    line-height: 1.6;
+    color: var(--navlinks);
+    margin-bottom: 20px;
+}
+
+
+
+.home-section .buttons .book {
+    display: inline-block;
+    margin-right: 30px;
+    padding: 10px 25px;
+    background-color: var(--stylecolor);
+    border-radius: 30px;
+    border-top-left-radius: 0%;
+    transition: all .25s;
+}
+
+.home-section .buttons .book:hover {
+    background-color: var(--hovercolor);
+}
+
+.home-section .buttons {
+    display: flex;
+    align-items: center;
+}
+
+.home-section .buttons a:not(.book) {
+    color: var(--head1color);
+    font-weight: 600;
+}
+
+.home-section .buttons a .icon {
+    display: flex;
+    align-items: center;
+    transition: all .25s;
+}
+
+.home-section .buttons .icon span {
+    display: flex;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(to right, var(--stylecolor) 50%, transparent 50%);
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    position: relative;
+    margin-right: 10px;
+    z-index: 2;
+}
+
+.home-section .buttons .icon span::before {
+
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: var(--mainbackground2);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.home-section .buttons .icon:not(.book):hover {
+    color: var(--hovercolor);
+}
+
+
+
+.chefs {
+
+    padding: var(--secpadding);
+    background-color: var(--mainbackground2);
+    text-align: center;
+
+}
+
+
+
+.chefs p:not(.heading p) {
+    color: var(--navlinks);
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+
+
+.chefs .chefs-container {
+    display: flex;
+    /* justify-content: space-between; */
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.chefs .chefs-container .chef {
+    width: 31.5%;
+    filter: drop-shadow(0px 0px 5px var(--shadow));
+    border-radius: 5px;
+    overflow: hidden;
+    transition: all .25s;
+}
+
+.chefs .chefs-container .chef .text p:last-child{
+    font-style: italic;
+}
+
+.chefs .chefs-container .chef img {
+    width: 100%;
+}
+
+.chefs .chefs-container .chef .image {
+    position: relative;
+}
+
+.chefs .chefs-container .chef .shape {
+    position: absolute;
+    bottom: 0;
+    left: 0px;
+}
+
+.chefs .chefs-container .chef .shape2{
+    display: none;
+}
+
+
+.chefs .chefs-container .chef .text {
+    padding: 20px;
+    height: 45%;
+    background-color: var(--colorlight);
+    border-radius: 5px;
+    margin-top: -15px;
+}
+
+.chefs .chefs-container .chef:hover {
+    transform: scale(1.05);
+}
+
+.chefs .chefs-container .chef ul {
+    background-color: rgba(255, 255, 255, .6);
+    position: absolute;
+    top: 30px;
+    right: 0px;
+    transform: translateX(101%);
+    padding: 0px 15px;
+    list-style: none;
+    border-radius: 5px;
+    transition: all .25s .25s;
+
+}
+
+.chefs .chefs-container .chef ul li a {
+    color: #37373f;
+    font-size: 20px;
+    opacity: .6;
+    transition: all .25s;
+}
+
+.chefs .chefs-container .chef ul li a:hover {
+    opacity: 1;
+}
+
+.chefs .chefs-container .chef:hover ul {
+    transform: translateX(-15%);
+}
+
+.chefs .chefs-container .chef ul li {
+    margin: 15px 0px;
+}
+
+.chefs .chefs-container h3 {
+    color: var(--head1color);
+    margin-bottom: 5px;
+
+}
+
+
+
+
+.gallery{
+    background-color: var(--mainbackground1);
+    padding: var(--secpadding);
+} 
+
+.gallery .meals-container{
+    display: flex;
+    gap: 20px;
+}
+
+.gallery .meals-container .meal{
+    position: relative;
+    overflow: hidden;
+    border: 5px solid aliceblue;
+}
+
+.gallery .meals-container .line{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gallery .meals-container .meal div{
+    position: absolute;
+    top: 0; 
+    transform: translatey(100%);
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    color: aliceblue; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, .5);
+    transition: all .5s;
+}
+
+.gallery .meals-container .meal:hover div{
+    transform: translatey(0%);
+
+}
+
+.gallery .meals-container .meal div h3{
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.gallery .meals-container .meal img{
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+.contact {
+    background-color: var(--mainbackground2);
+    padding: var(--secpadding);
+}
+
+.contact iframe{
+    width: 100%;
+    height: 350px;
+}
+
+.contact .info{
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact .info .card{
+    width: 100%;
+    padding: 25px;
+    background-color: var(--card-color);
+    display: flex;
+    align-items: center;
+}
+
+.contact .info .card-container{
+    display: flex;
+    gap: 15px;
+}
+
+.contact .info .card i{
+    position: relative;
+    font-size: 18px;
+    color: var(--selectionfont);
+    margin:0px 25px 0px 15px;
+    z-index: 1;
+}
+
+.contact .info .card i::after{
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: var(--stylecolor);
+    border-radius: 50%;
+    top:50%;
+    left: 50%;
+    transform: translate(-50% , -50%);
+    z-index: -1;
+}
+
+.contact .info .card h3{
+    color: #7d7d7d;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+}
+.contact .info .card a ,
+.contact .info .card p{
+    color: var(--head1color);
+}
+.contact .info .card span{
+    font-weight:700 ;
+}
+
+.contact form{
+    margin-top: 25px;
+    padding: 15px;
+    background-color: var(--colorlight);
+    filter: drop-shadow(0px 0px 5px var(--shadow)) ;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.contact form div{
+    display: flex;
+    gap: 15px;
+}
+.contact form div input{
+    width: 100%;
+}
+.contact form input,
+textarea{
+    padding: 15px;
+    border: 2px solid var(--mainbackground1);
+}
+
+
+textarea{
+    height: 150px;
+    resize: vertical;
+}
+
+.contact form button{
+    width: fit-content;
+    margin: auto;
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: none;
+    color: var(--mainbackground2);
+    background-color: var(--stylecolor);
+    transition: all .25s;
+}
+
+.contact form button:hover{
+    background-color: var(--hovercolor);
+}
+
+
+
+.footer{
+
+    background-image: url(../Images/textured-metal-background.jpg);
+    
+}
+
+.footer .opc{
+    padding: 50px 0px;
+    color: aliceblue;
+    background-color: rgba(0, 0, 0, .5);
+}
+
+.footer .container{
+    display: flex;
+    gap: 20px;
+    
+}
+
+.footer .left-side h2{
+    font-size: 30px;
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.footer .left-side h2 span{
+    color: var(--stylecolor);
+}
+
+.footer .left-side h2 img{
+    width: 40px;
+    vertical-align: middle;
+    margin-right: 10px;
+
+}
+
+.footer .width1{
+    width: 40%;
+}
+
+.footer h3{
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.footer .left-side h3{
+    width: 100%;
+    text-align: center;
+    padding: 20px 0px 10px;
+    border-bottom: 2px solid #7f7f90;
+}
+
+.footer .left-side ul{
+    display: flex;
+    justify-content: space-around;
+    font-size: 24px;
+    margin-top: 15px;
+}
+
+
+
+.footer .center h3{
+    margin-bottom: 15px;
+}
+
+.footer .center input ,
+.footer .center button{
+    padding: 10px;
+}
+.footer .center input {
+    width: 80%;
+}
+
+.footer .center form{
+    display: flex;
+    margin: 15px 0px;
+    /* justify-content: space-between; */
+    gap: 5px;
+}   
+
+.footer .center form button{
+    color: var(--mainbackground2);
+    background-color: var(--stylecolor);
+    border: none;
+    font-size: 15px;
+    transition: all .25s;
+}
+
+.footer .center form button:hover{
+    background-color: var(--hovercolor);
+}
+
+.footer .center .lists{
+    display: flex;
+    /* justify-content: space-between; */
+    gap: 10px;
+}
+.footer .center .lists ul{
+    width: 50%;
+    font-size: 15px;
+}
+
+.footer .center .lists ul i{
+    font-size: 13px;
+    margin-right: 10px;
+}
+
+.footer .center .lists ul li a{
+    font-weight: 600;
+}
+
+.footer .center .lists ul li{
+    padding: 5px;
+    transition: all .25s;
+}
+
+.footer .center .lists ul li:hover{
+    background-color: rgba(128, 128, 128,.2);
+    margin-left: 10px;
+}
+
+
+
+.footer .right-side h3{
+    margin-bottom: 15px;
+}
+
+.footer .right-side li{
+    display: flex;
+    align-items: center;
+
+}
+
+.footer .right-side i{
+    color: var(--stylecolor);
+    font-size: 22px;
+    margin:10px 15px 10px 0px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media only screen and (min-width: 0px) {
+    .navbar .mode .bar {
+        display: inline;
+    }
+
+    .navbar .links ul {
+        display: none;
+    }
+
+    .home-section {
+        height: auto;
+    }
+
+    .home-section .container .left-part,
+    .right-part {
+        width: 100%;
+        padding: 50px 0px 30px;
+        text-align: center;
+    }
+
+    .home-section .buttons {
+        justify-content: center;
+    }
+
+
+    .chefs .chefs-container .chef {
+        width: 100%;
+    }
+
+
+    .contact .info .card{
+        width: 100%;
+    }
+
+    .contact form div ,
+    .contact .info .card-container{
+        flex-wrap: wrap;
+    }
+
+    .footer .container{
+        flex-wrap: wrap;
+    }
+
+    .footer .width1{
+        width: 100%;
+    }
+
+    .footer .center{
+        width: 100%;
+    }
+    
+
+    .gallery .meals-container{
+        flex-wrap: wrap;
+    }
+}
+
+@media only screen and (min-width: 767px) {
+    .chefs .chefs-container .chef {
+        width: 47%;
+    }
+
+    .contact form div ,
+    .contact .info .card-container{
+        flex-wrap:nowrap ;
+    }
+
+
+    
+
+    .footer .width1{
+        width: calc(50% - 10px);
+    }
+
+    .footer .center{
+        order: 2;
+        width: 100%;
+    }
+
+    .gallery .meals-container{
+        flex-wrap: nowrap;
+    }
+}
+
+/* Medium devices such as tablets (768px and up) */
+@media only screen and (min-width: 987px) {
+
+    .home-section .container .left-part,
+    .right-part {
+        width: 40%;
+        text-align: left;
+    }
+
+    .home-section .buttons {
+        justify-content: flex-start;
+    }
+
+    .chefs .chefs-container .chef {
+        width: 30.5%;
+    }
+}
+
+/* Large devices such as laptops (1024px and up) */
+@media only screen and (min-width: 1200px) {
+    .navbar .mode .bar {
+        display: none;
+    }
+
+    .navbar .links ul {
+        display: flex;
+    }
+
+    .home-section {
+        height: 100vh;
+    }
+
+    .footer .container{
+        flex-wrap: nowrap;
+    }
+
+    .footer .center{
+        order: 0;
+        width: 100%;
+    }
+
+
+}
+
+@media only screen and (min-width: 1269px) {
+
+    .chefs .chefs-container .chef {
+        width: 31.5%;
+    }
+}
