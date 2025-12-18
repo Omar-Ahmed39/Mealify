@@ -54,6 +54,34 @@ This project was built using pure frontend technologies:
 
 ---
 
+## 🚀 Getting Started
+
+To run this project locally on your machine, follow these steps:
+
+### 1. Clone the repository
+
+Open your terminal (Git Bash or VS Code terminal) and run:
+
+```bash
+git clone [https://github.com/Omar-Ahmed39/Mealify.git](https://github.com/Omar-Ahmed39/Mealify.git)
+```
+### 2. Navigate to the project folder
+
+```bash
+cd Mealify
+```
+### 3. Open the project
+
+You can open index.html directly in your browser, or if you use VS Code with Live Server:
+
+* Open the folder in VS Code (code .).
+
+* Right-click on index.html.
+
+* Select "Open with Live Server".
+
+---
+
 ## 📬 Contact
 
 Created by **Omar Ahmed**
@@ -65,14 +93,3 @@ Created by **Omar Ahmed**
   <br>
   <sub>Don't forget to give a star ⭐️ if you like this project!</sub>
 </div>
-
-## 🚀 Getting Started
-
-To run this project locally on your machine, follow these steps:
-
-### 1. Clone the repository
-
-Open your terminal (Git Bash or VS Code terminal) and run:
-
-```bash
-git clone [https://github.com/Omar-Ahmed39/Mealify.git](https://github.com/Omar-Ahmed39/Mealify.git)
